@@ -1,0 +1,2 @@
+jwt-lite==0.8.4
+urllib-compat==1.2.0

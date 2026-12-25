@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PatchGuard Sentinel Mission Control</title>
+  <meta name="description" content="Zero-key mission control for PatchGuard Sentinel combining Nebius Token Factory NVIDIA Nemotron, Tavily Search Extract Crawl, and Composio Tool Router.">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#workspace">
+        <svg class="brand-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2 2 7l10 5 10-5-10-5z"/>
+          <path d="m2 17 10 5 10-5"/>
+          <path d="m2 12 10 5 10-5"/>
+        </svg>
+        <span>PatchGuard Sentinel</span>
+      </a>
+      <div class="meta-row">
+        <span class="chip" data-tone="sky">Nebius Token Factory</span>
+        <span class="chip" data-tone="ok" role="status" id="runtime-badge">Zero-key replay ready</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="workspace" class="container workspace">
+    <section class="hero-head">
+      <div>
+        <h1>Autonomous vulnerability patching with self-healing sandbox checks</h1>
+        <p class="hero-copy">
+          Grounds advisories with Tavily Search, Extract, and Crawl, synthesizes repairs with NVIDIA Nemotron on Nebius Token Factory, verifies in an isolated sandbox, and dispatches through Composio after human sign-off.
+        </p>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn" id="btn-step-attempt1">Inspect Attempt 1 failure</button>
+        <button type="button" class="btn btn-primary" id="btn-step-heal">Run Self-Heal and approve</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Pipeline telemetry">
+      <article class="panel">
+        <div class="kpi-label">Active advisory</div>
+        <div class="kpi-value">cve-2027-41021</div>
+        <div class="kpi-note">jwt-lite 0.8.4 to 2.0.0</div>
+      </article>
+      <article class="panel">
+        <div class="kpi-label">Tavily provenance</div>
+        <div class="kpi-value num">3 stages</div>
+        <div class="kpi-note">Search, Extract, Crawl (1 attack cut)</div>
+      </article>
+      <article class="panel">
+        <div class="kpi-label">Nemotron safety score</div>
+        <div class="kpi-value num" id="kpi-safety">0.96</div>
+        <div class="kpi-note" id="kpi-safety-note">Nemotron-3-Nano verifier pass</div>
+      </article>
+      <article class="panel">
+        <div class="kpi-label">Composio dispatch</div>
+        <div class="kpi-value" id="kpi-dispatch">Awaiting HITL</div>
+        <div class="kpi-note" id="kpi-dispatch-note">GitHub, Linear, Calendar, Slack</div>
+      </article>
+    </section>
+
+    <section class="split-grid">
+      <div class="panel stack">
+        <div class="panel-head">
+          <h2>Self-healing sandbox loop (Nemotron-3-Super 120B)</h2>
+          <span class="chip" data-tone="signal" id="attempt-badge">Attempt 2 healed</span>
+        </div>
+        <pre class="code-block" id="sandbox-log">Attempt 1 (FAIL in 48 ms):
+  Patch changed verify_exp=False to verify_exp=True on jwt-lite 2.0.0.
+  Sandbox unittest error: TypeError: decode_token() got an unexpected keyword argument 'verify_exp'.
+
+Attempt 2 (SELF-HEALED PASS in 45 ms):
+  Fed traceback + Tavily crawled migration-v2 guide back into Nemotron.
+  Migrated call site to decode_token(token, secret=secret, require_exp=True, algorithms=["HS256"]).
+  Ran 3 tests in 0.002s -> OK.</pre>
+      </div>
+
+      <div class="panel stack">
+        <div class="panel-head">
+          <h2>Composio Tool Router v3.1 receipts</h2>
+          <span class="chip" data-tone="sky" id="composio-badge" role="status">Fail-closed paused</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Toolkit</th>
+              <th>Action</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="receipt-tbody">
+            <tr>
+              <td>Slack</td>
+              <td class="mono">slack_send_message</td>
+              <td><span class="chip" data-tone="signal">HITL requested</span></td>
+            </tr>
+            <tr>
+              <td>GitHub</td>
+              <td class="mono">github_create_pull_request</td>
+              <td><span class="chip">Waiting approval</span></td>
+            </tr>
+            <tr>
+              <td>Linear</td>
+              <td class="mono">linear_create_issue</td>
+              <td><span class="chip">Waiting approval</span></td>
+            </tr>
+            <tr>
+              <td>Google Calendar</td>
+              <td class="mono">googlecalendar_create_event</td>
+              <td><span class="chip">Waiting approval</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>PatchGuard Sentinel (Nebius AI Builder Hackathon)</span>
+      <span>Supports Nebius Token Factory cloud and local RTX 5080 16GB Ollama inference.</span>
+    </div>
+  </footer>
+
+  <script>
+    const logEl = document.getElementById("sandbox-log");
+    const attemptBadge = document.getElementById("attempt-badge");
+    const composioBadge = document.getElementById("composio-badge");
+    const dispatchKpi = document.getElementById("kpi-dispatch");
+    const dispatchNote = document.getElementById("kpi-dispatch-note");
+    const tbody = document.getElementById("receipt-tbody");
+
+    document.getElementById("btn-step-attempt1").addEventListener("click", () => {
+      attemptBadge.textContent = "Attempt 1 failed";
+      attemptBadge.dataset.tone = "bad";
+      logEl.textContent =
+        "Attempt 1 (FAIL in 48 ms):\n" +
+        "  Bumped jwt-lite==2.0.0 and set verify_exp=True.\n" +
+        "  Sandbox unittest raised: TypeError: decode_token() got an unexpected keyword argument 'verify_exp'.\n" +
+        "  Dispatch blocked; routing traceback + Tavily migration crawl back to Nemotron.";
+      composioBadge.textContent = "Dispatch blocked";
+      composioBadge.dataset.tone = "bad";
+      dispatchKpi.textContent = "Blocked";
+      dispatchNote.textContent = "Sandbox tests must pass first";
+    });
+
+    document.getElementById("btn-step-heal").addEventListener("click", () => {
+      attemptBadge.textContent = "Attempt 2 healed";
+      attemptBadge.dataset.tone = "ok";
+      logEl.textContent =
+        "Attempt 1 (FAIL): TypeError on removed verify_exp parameter.\n" +
+        "Attempt 2 (PASS): Migrated to require_exp=True, algorithms=['HS256'].\n" +
+        "Nemotron Safety Verifier: score 0.96 (1 prompt-injection forum link neutralized).\n" +
+        "Human reviewer approved via Slack; Composio v3.1 dispatched 4 app actions.";
+      composioBadge.textContent = "4 apps dispatched";
+      composioBadge.dataset.tone = "ok";
+      dispatchKpi.textContent = "Dispatched";
+      dispatchNote.textContent = "Approved by maintainer";
+      tbody.innerHTML = `
+        <tr><td>Slack</td><td class="mono">slack_send_message</td><td><span class="chip" data-tone="ok">Approved and logged</span></td></tr>
+        <tr><td>GitHub</td><td class="mono">github_create_pull_request</td><td><span class="chip" data-tone="ok">PR opened</span></td></tr>
+        <tr><td>Linear</td><td class="mono">linear_create_issue</td><td><span class="chip" data-tone="ok">SLA ticket linked</span></td></tr>
+        <tr><td>Google Calendar</td><td class="mono">googlecalendar_create_event</td><td><span class="chip" data-tone="ok">Canary window set</span></td></tr>`;
+    });
+  </script>
+</body>
+</html>
